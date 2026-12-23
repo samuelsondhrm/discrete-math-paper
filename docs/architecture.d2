@@ -39,6 +39,7 @@ time: "Estimate machine time" { class: group
 mach: "Machine\nfree\ntoday?" { class: main }
 op: "Enough\noperators?" { class: main }
 done: "Scheduled\n+ kWh used" { class: result }
+rej: "Rejected" { class: card }
 next: "Retry next\nworking day" { class: card }
 order -> type { class: flow }
 type -> time.form: "roof sheets" { class: flow }
@@ -49,3 +50,4 @@ mach -> op: yes { class: flow }
 op -> done: yes { class: flow }
 mach -> next: no { class: flow }
 op -> next: no { class: flow }
+mach -> rej: over 8 h { class: flow }
