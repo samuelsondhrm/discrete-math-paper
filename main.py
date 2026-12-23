@@ -178,10 +178,14 @@ def run_production_scheduling_algorithm(orders_queue):
     # Loop hingga semua pesanan terjadwal
     while True:
         # Identifikasi pesanan yang belum terjadwal
-        pending_orders = [order for order in orders_queue if not order.get("is_scheduled", False)]
+        pending_orders = [order for order in orders_queue if not order.get("is_scheduled", False) and not order.get("is_rejected", False)]
         
         if not pending_orders:
-            print("\n--- Semua pesanan telah berhasil dijadwalkan. ---")
+            rejected_ids = [order["order_id"] for order in orders_queue if order.get("is_rejected", False)]
+            if rejected_ids:
+                print(f"\n--- Penjadwalan selesai. Pesanan ditolak: {', '.join(rejected_ids)} ---")
+            else:
+                print("\n--- Semua pesanan telah berhasil dijadwalkan. ---")
             break # Keluar dari loop jika semua pesanan terjadwal
 
         print(f"\n--- Memproses penjadwalan untuk {current_date_str} ---")
@@ -284,6 +288,12 @@ def run_production_scheduling_algorithm(orders_queue):
 
             # --- Node 6: Penanganan Konflik (jika tidak berhasil dijadwalkan di atas) ---
             if not order.get("is_scheduled", False):
+                # Pesanan yang melebihi satu hari kerja tidak akan pernah muat di hari mana pun ("not <=" juga menangkap NaN)
+                if not etc_minutes <= FACTORY_RESOURCES["daily_work_minutes"]:
+                    print(f"    Order {order['order_id']} ditolak: butuh {etc_minutes:.2f} menit, melebihi {FACTORY_RESOURCES['daily_work_minutes']} menit kerja per hari. Bagi menjadi beberapa pesanan yang lebih kecil.")
+                    order["is_rejected"] = True
+                    continue
+
                 print(f"    Menangani konflik untuk Order {order['order_id']} (Prioritas: {order['priority']}).")
                 # Jika pesanan prioritas tinggi (Mendesak) tidak bisa dijadwalkan hari ini,
                 # dalam implementasi nyata bisa ada logika untuk preemptive atau mencari slot malam
