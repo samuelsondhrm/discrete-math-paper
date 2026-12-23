@@ -378,6 +378,8 @@ def get_user_orders():
             try:
                 bends_per_accessory = int(input("  Masukkan Jumlah Tekukan per Aksesoris: "))
                 num_accessories = int(input("  Masukkan Jumlah Aksesoris yang Dipesan: "))
+                if bends_per_accessory <= 0 or num_accessories <= 0:
+                    raise ValueError
                 order_data["bends_per_accessory"] = bends_per_accessory
                 order_data["num_accessories"] = num_accessories
             except ValueError:
@@ -386,6 +388,8 @@ def get_user_orders():
         else: # Forming products
             try:
                 total_length_m = float(input("  Masukkan Total Panjang Pesanan (dalam meter): "))
+                if not total_length_m > 0: # juga menolak NaN
+                    raise ValueError
                 order_data["total_length_m"] = total_length_m
             except ValueError:
                 print("Input tidak valid untuk panjang pesanan. Pesanan ini mungkin bermasalah.")
