@@ -10,16 +10,16 @@ import math
 # - operators_needed: jumlah operator yang dibutuhkan per unit mesin saat beroperasi
 FACTORY_RESOURCES = {
     "machines": {
-        "Yane600": {"speed_m_per_min": 16, "power_kw": 11, "units": 2, "operators_needed": 1}, # Data mesin Yane600 [cite: image_e11b6a, revisi operator]
-        "Yane672": {"speed_m_per_min": 20, "power_kw": 16.5, "units": 1, "operators_needed": 1}, # Data mesin Yane672 (rata-rata kecepatan 20m/menit) [cite: image_e11b6a, revisi operator]
-        "Yane750": {"speed_m_per_min": 20, "power_kw": 9.5, "units": 1, "operators_needed": 1}, # Data mesin Yane750 (rata-rata kecepatan 20m/menit) [cite: image_e11b6a, revisi operator]
-        "Bending": {"speed_sec_per_bend": 4, "power_kw": 9.7, "units": 2, "operators_needed": 2}, # Data mesin Bending (rata-rata 4 detik/tekukan, 9.7kW hasil konversi) [cite: image_e11b6a, konversi daya]
+        "Yane600": {"speed_m_per_min": 16, "power_kw": 11, "units": 2, "operators_needed": 1}, # Data mesin Yane600
+        "Yane672": {"speed_m_per_min": 20, "power_kw": 16.5, "units": 1, "operators_needed": 1}, # Data mesin Yane672 (rata-rata kecepatan 20m/menit)
+        "Yane750": {"speed_m_per_min": 20, "power_kw": 9.5, "units": 1, "operators_needed": 1}, # Data mesin Yane750 (rata-rata kecepatan 20m/menit)
+        "Bending": {"speed_sec_per_bend": 4, "power_kw": 9.7, "units": 2, "operators_needed": 2}, # Data mesin Bending (rata-rata 4 detik/tekukan, 9.7kW hasil konversi)
         "Shearing": {"units": 0, "operators_needed": 2}, # Ditambahkan 'units': 0 karena ini peran proses/operator, bukan mesin schedulable mandiri. [FIX]
         "Forklift": {"units": 0, "operators_needed": 1}  # Ditambahkan 'units': 0 karena ini peran proses/operator, bukan mesin schedulable mandiri. [FIX]
     },
-    "total_operators_pool": 10, # Total operator yang tersedia di pabrik [cite: sebelumnya]
-    "daily_work_minutes": 8 * 60, # 8 jam/hari = 480 menit/hari [cite: sebelumnya]
-    "work_days_per_week": 5     # Asumsi Sabtu Minggu libur [cite: sebelumnya]
+    "total_operators_pool": 10, # Total operator yang tersedia di pabrik
+    "daily_work_minutes": 8 * 60, # 8 jam/hari = 480 menit/hari
+    "work_days_per_week": 5     # Asumsi Sabtu Minggu libur
 }
 
 # Inisialisasi Status Pabrik (akan diupdate seiring penjadwalan)
