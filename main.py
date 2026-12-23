@@ -314,8 +314,8 @@ def run_production_scheduling_algorithm(orders_queue):
         
         current_day_num += 1
         # Lewati Sabtu dan Minggu
-        if (current_day_num - 1) % FACTORY_RESOURCES["work_days_per_week"] == 0 and current_day_num > 1:
-            current_day_num += 2
+        if (current_day_num - 1) % 7 == FACTORY_RESOURCES["work_days_per_week"]:
+            current_day_num += 7 - FACTORY_RESOURCES["work_days_per_week"]
         current_date_str = f"Day {current_day_num}"
 
     print("\n--- Ringkasan Penjadwalan ---")
